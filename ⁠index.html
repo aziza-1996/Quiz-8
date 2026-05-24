@@ -1,1 +1,392 @@
 ⁠index.html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز مورد المعرفة للتدريب - معيار الأمن السيبراني</title>
+    <style>
+        :root {
+            --bg-dark: #0a192f;
+            --card-bg: #172a45;
+            --primary-gold: #d4af37;
+            --text-light: #f4f6f9;
+            --text-gray: #8892b0;
+            --correct-green: #2ecc71;
+            --border-blue: #30475e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            max-width: 650px;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        /* هيدر فخم متطابق مع الصورة */
+        .quiz-header {
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 2px solid var(--primary-gold);
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h1 {
+            font-size: 26px;
+            color: var(--primary-gold);
+            margin-bottom: 8px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-header h2 {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+            font-weight: normal;
+        }
+
+        .badge-teacher {
+            background-color: var(--primary-gold);
+            color: var(--bg-dark);
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* كروت الأسئلة الكحلية الفخمة */
+        .question-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-blue);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            background-color: var(--primary-gold);
+            color: var(--bg-dark);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            margin-left: 15px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        /* خيارات الإجابة المصممة مثل الصورة تماماً */
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-blue);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-gold);
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+
+        .option-item input[type="radio"] {
+            margin-left: 15px;
+            accent-color: var(--primary-gold);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option-badge {
+            color: var(--primary-gold);
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .option-text {
+            font-size: 15.5px;
+            color: var(--text-light);
+        }
+
+        /* تأثير الإجابة الصحيحة عند التصحيح */
+        .correct-answer {
+            background-color: rgba(46, 204, 113, 0.15) !important;
+            border-color: var(--correct-green) !important;
+        }
+        .correct-answer .option-text, .correct-answer .option-badge {
+            color: var(--correct-green) !important;
+        }
+
+        /* زر الإرسال */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-gold), #b3922e);
+            color: var(--bg-dark);
+            border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        #result-box {
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            display: none;
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid var(--correct-green);
+            color: var(--correct-green);
+        }
+
+        .quiz-footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-gray);
+            font-size: 14px;
+            border-top: 1px solid var(--border-blue);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>💻 اختبار المتابعين – حاسب</h1>
+        <h2>الرخصة المهنية للحاسب | معيار الأمن السيبراني</h2>
+        <div class="badge-teacher">المدرب / أ. محايل</div>
+    </div>
+
+    <form id="quiz-form">
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">1</span>
+                <div>ما المقصود بهجوم Phishing (التصيد الاحتيالي)؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q1" value="أ"> <span class="option-badge">أ</span> <span class="option-text">هجوم يهدف لتعطيل الشبكات</span></label>
+                <label class="option-item"><input type="radio" name="q1" value="ب"> <span class="option-badge">ب</span> <span class="option-text">إرسال رسائل مزيفة لخداع المستخدم والحصول على بياناته</span></label>
+                <label class="option-item"><input type="radio" name="q1" value="ج"> <span class="option-badge">ج</span> <span class="option-text">زيادة سرعة الإنترنت</span></label>
+                <label class="option-item"><input type="radio" name="q1" value="د"> <span class="option-badge">د</span> <span class="option-text">حماية الحسابات بكلمات مرور قوية</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">2</span>
+                <div>أي من التالي يُعتبر من وسائل الحماية الأساسية في الأمن السيبراني؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q2" value="أ"> <span class="option-badge">أ</span> <span class="option-text">Firewall (جدار الحماية)</span></label>
+                <label class="option-item"><input type="radio" name="q2" value="ب"> <span class="option-badge">ب</span> <span class="option-text">لوحة المفاتيح</span></label>
+                <label class="option-item"><input type="radio" name="q2" value="ج"> <span class="option-text">ج</span> <span class="option-text">المتصفح</span></label>
+                <label class="option-item"><input type="radio" name="q2" value="د"> <span class="option-badge">د</span> <span class="option-text">نظام التشغيل فقط</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">3</span>
+                <div>أي مما يلي يُعد مثالًا على البرمجيات الخبيثة (Malware)؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q3" value="أ"> <span class="option-badge">أ</span> <span class="option-text">Antivirus</span></label>
+                <label class="option-item"><input type="radio" name="q3" value="ب"> <span class="option-badge">ب</span> <span class="option-text">Firewall</span></label>
+                <label class="option-item"><input type="radio" name="q3" value="ج"> <span class="option-badge">ج</span> <span class="option-text">Trojan Horse (حصان طروادة)</span></label>
+                <label class="option-item"><input type="radio" name="q3" value="د"> <span class="option-badge">د</span> <span class="option-text">VPN</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">4</span>
+                <div>ما الهدف من استخدام التشفير (Encryption)؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q4" value="أ"> <span class="option-badge">أ</span> <span class="option-text">تسريع نقل البيانات</span></label>
+                <label class="option-item"><input type="radio" name="q4" value="ب"> <span class="option-badge">ب</span> <span class="option-text">تقليل حجم الملفات</span></label>
+                <label class="option-item"><input type="radio" name="q4" value="ج"> <span class="option-badge">ج</span> <span class="option-text">تحويل البيانات إلى صيغة غير قابلة للقراءة إلا بمفتاح</span></label>
+                <label class="option-item"><input type="radio" name="q4" value="د"> <span class="option-badge">د</span> <span class="option-text">حذف البيانات القديمة</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">5</span>
+                <div>أي من التالي يُعد كلمة مرور قوية؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q5" value="أ"> <span class="option-badge">أ</span> <span class="option-text">123456</span></label>
+                <label class="option-item"><input type="radio" name="q5" value="ب"> <span class="option-badge">ب</span> <span class="option-text">password</span></label>
+                <label class="option-item"><input type="radio" name="q5" value="ج"> <span class="option-badge">ج</span> <span class="option-text">A@7kP!92x</span></label>
+                <label class="option-item"><input type="radio" name="q5" value="د"> <span class="option-badge">د</span> <span class="option-text">اسم المستخدم</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">6</span>
+                <div>ما وظيفة نظام كشف التسلل (IDS)؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q6" value="أ"> <span class="option-badge">أ</span> <span class="option-text">إنشاء كلمات مرور</span></label>
+                <label class="option-item"><input type="radio" name="q6" value="ب"> <span class="option-badge">ب</span> <span class="option-text">مراقبة الشبكة واكتشاف الأنشطة المشبوهة</span></label>
+                <label class="option-item"><input type="radio" name="q6" value="ج"> <span class="option-badge">ج</span> <span class="option-text">زيادة سرعة المعالج</span></label>
+                <label class="option-item"><input type="radio" name="q6" value="د"> <span class="option-badge">د</span> <span class="option-text">حذف الفيروسات تلقائيًا فقط</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">7</span>
+                <div>أي من التالي يُعد هجوم حرمان من الخدمة (DoS)؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q7" value="أ"> <span class="option-badge">أ</span> <span class="option-text">سرقة بيانات المستخدم</span></label>
+                <label class="option-item"><input type="radio" name="q7" value="ب"> <span class="option-badge">ب</span> <span class="option-text">إغراق الخادم بطلبات لتعطيله</span></label>
+                <label class="option-item"><input type="radio" name="q7" value="ج"> <span class="option-text">ج</span> <span class="option-text">تشفير الملفات</span></label>
+                <label class="option-item"><input type="radio" name="q7" value="د"> <span class="option-badge">د</span> <span class="option-text">تحديث النظام</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">8</span>
+                <div>ما المقصود بـ المصادقة الثنائية (2FA)؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q8" value="أ"> <span class="option-badge">أ</span> <span class="option-text">استخدام جهازين</span></label>
+                <label class="option-item"><input type="radio" name="q8" value="ب"> <span class="option-badge">ب</span> <span class="option-text">تسجيل الدخول بدون كلمة مرور</span></label>
+                <label class="option-item"><input type="radio" name="q8" value="ج"> <span class="option-badge">ج</span> <span class="option-text">استخدام عاملين للتحقق من الهوية</span></label>
+                <label class="option-item"><input type="radio" name="q8" value="د"> <span class="option-badge">د</span> <span class="option-text">مشاركة الحساب مع شخص آخر</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">9</span>
+                <div>أي من التالي يُعتبر تهديدًا داخليًا (Insider Threat)؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q9" value="أ"> <span class="option-badge">أ</span> <span class="option-text">هاكر خارجي</span></label>
+                <label class="option-item"><input type="radio" name="q9" value="ب"> <span class="option-badge">ب</span> <span class="option-text">فيروس</span></label>
+                <label class="option-item"><input type="radio" name="q9" value="ج"> <span class="option-badge">ج</span> <span class="option-text">موظف يسيء استخدام صلاحياته</span></label>
+                <label class="option-item"><input type="radio" name="q9" value="د"> <span class="option-badge">د</span> <span class="option-text">جدار حماية</span></label>
+            </ul>
+        </div>
+
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">10</span>
+                <div>ما الهدف الأساسي من الأمن السيبراني؟</div>
+            </div>
+            <ul class="options-list">
+                <label class="option-item"><input type="radio" name="q10" value="أ"> <span class="option-badge">أ</span> <span class="option-text">تحسين تصميم المواقع</span></label>
+                <label class="option-item"><input type="radio" name="q10" value="ب"> <span class="option-badge">ب</span> <span class="option-text">حماية البيانات والأنظمة من الاختراق أو الضرر</span></label>
+                <label class="option-item"><input type="radio" name="q10" value="ج"> <span class="option-badge">ج</span> <span class="option-text">زيادة سرعة الأجهزة</span></label>
+                <label class="option-item"><input type="radio" name="q10" value="د"> <span class="option-badge">د</span> <span class="option-text">تقليل استخدام الإنترنت</span></label>
+            </ul>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="calculateScore()">إنهاء الاختبار وعرض النتيجة</button>
+        <div id="result-box"></div>
+    </form>
+
+    <div class="quiz-footer">
+        حقوق التصميم محفوظة لمركز مورد المعرفة للتدريب © 2026
+    </div>
+</div>
+
+<script>
+    function calculateScore() {
+        const answersKey = {
+            q1: 'ب', q2: 'أ', q3: 'ج', q4: 'ج', q5: 'ج',
+            q6: 'ب', q7: 'ب', q8: 'ج', q9: 'ج', q10: 'ب'
+        };
+
+        let finalScore = 0;
+        const form = document.getElementById('quiz-form');
+        const totalQuestions = Object.keys(answersKey).length;
+
+        const allOptions = document.querySelectorAll('.option-item');
+        allOptions.forEach(opt => opt.classList.remove('correct-answer'));
+
+        for (let key in answersKey) {
+            const selected = form.elements[key].value;
+            if (selected === answersKey[key]) {
+                finalScore++;
+            }
+            const options = form.elements[key];
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].value === answersKey[key]) {
+                    options[i].closest('.option-item').classList.add('correct-answer');
+                }
+            }
+        }
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `أحسنت! نتيجتك النهائية هي: ${finalScore} من أصل ${totalQuestions} درجات.<br><small style="font-size:14px; font-weight:normal; color:#fff;">تم تحديد الإجابات الصحيحة باللون الأخضر.</small>`;
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
